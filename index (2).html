@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Chalo Wapas School</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+overflow:hidden;
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+background-size:400% 400%;
+animation:gradientMove 12s ease infinite;
+position:relative;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Floating Hearts */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:18px;
+opacity:0.25;
+animation:floatUp linear infinite;
+pointer-events:none;
+z-index:0;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+
+/* Section Layout */
+section{
+height:100vh;
+width:100%;
+position:absolute;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:0.7s;
+z-index:2;
+}
+
+.hidden{
+transform:translateX(100%);
+opacity:0;
+}
+
+/* Glass Card */
+.card{
+background:rgba(255,255,255,0.85);
+padding:50px;
+border-radius:25px;
+text-align:center;
+max-width:900px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* TEXT COLORS FIXED */
+h1{
+font-size:38px;
+margin-bottom:25px;
+color:#6a1b9a;
+}
+
+p{
+font-size:20px;
+line-height:1.8;
+margin-bottom:25px;
+color:#333;   /* DARK TEXT */
+}
+
+button{
+padding:12px 28px;
+margin:10px;
+border:none;
+border-radius:30px;
+background:#8e24aa;
+color:white;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+button:hover{
+background:#6a1b9a;
+transform:scale(1.08);
+}
+
+/* Balloon */
+#balloon{
+width:130px;
+height:170px;
+background:radial-gradient(circle at 50% 40%,#ff7eb3,#ff4d88);
+border-radius:50%;
+position:absolute;
+top:50%;
+left:45%;
+cursor:pointer;
+transition:0.4s;
+}
+#string{
+width:2px;height:70px;background:#333;position:absolute;top:170px;left:64px;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section id="page1">
+<div class="card">
+<h1>Entry Level 😌</h1>
+<p>Mera birthday kab aata hai?</p>
+<button onclick="checkBirthday('july')">28 July 🎂</button>
+<button onclick="checkBirthday('august')">23 August 🤔</button>
+<p id="bdayMsg"></p>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2" class="hidden">
+<div class="card">
+<h1>Bus Memory 🚍</h1>
+<p>School bus ka best part kya tha?</p>
+<button onclick="busAnswer()">Window seat 🌤</button>
+<button onclick="busAnswer()">Random hasi 😂</button>
+<button onclick="busAnswer()">Silent observation 👀</button>
+<p id="busMsg"></p>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3" class="hidden">
+<div class="card">
+<h1>Mini Challenge 🎈</h1>
+<p>Balloon phod ke dikhao 😏</p>
+</div>
+<div id="balloon" onclick="popBalloon()">
+<div id="string"></div>
+</div>
+<p id="balloonMsg" style="position:absolute;bottom:100px;color:#333;font-weight:bold;"></p>
+</section>
+
+<!-- PAGE 4 BUS STORY -->
+<section id="page4" class="hidden">
+<div class="card">
+<h1>Wo Bus Ke Din 🚍</h1>
+<p>
+Subah ka halka sa weather…<br><br>
+Half neend me bus pakadna…<br>
+same route… same stops…<br><br>
+Kabhi window ke bahar dekhte hue random thoughts…<br>
+kabhi bina wajah hasi aa jana.<br><br>
+Kabhi koi quietly head down karke baitha rehta tha…<br>
+jaise apni hi duniya me ho.<br><br>
+Par phir bhi noticeable hota tha.<br><br>
+Aur jab kabhi smile karta tha…<br>
+to genuinely lagta tha safar thoda aur better ho gaya.
+</p>
+<button onclick="nextPage('page5')">Next 💫</button>
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section id="page5" class="hidden">
+<div class="card">
+<h1>School Corridors 🏫</h1>
+<p>
+Lunch break ka noise…<br>
+footsteps… random talks…<br><br>
+Kabhi bas ek second ka moment bhi<br>
+poore din ka mood change kar deta tha.<br><br>
+Aur kabhi kabhi…<br>
+koi ek person pura din bana deta tha.
+</p>
+<button onclick="nextPage('page6')">Next 💜</button>
+</div>
+</section>
+
+<!-- PAGE 6 FINAL -->
+<section id="page6" class="hidden">
+<div class="card">
+<h1>Ek Chhota Sa Note 💌</h1>
+<p>
+Anjali…<br><br>
+Time fast ho gaya.<br>
+Routes alag ho gaye.<br><br>
+Par kuch log memory me permanently save ho jaate hain.<br><br>
+Aur haan…<br>
+tum sabse acchi tab lagti ho jab tum smile karti ho 😊<br><br>
+Kabhi kabhi bus me quietly head down rehna bhi cute lagta tha…<br>
+par smile wali version best thi.
+</p>
+<h2 style="color:#6a1b9a;">Chalo ek baar phir school chale? 🎒✨</h2>
+</div>
+</section>
+
+<script>
+
+function nextPage(id){
+document.querySelectorAll("section").forEach(sec=>sec.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
+function checkBirthday(ans){
+if(ans==="july"){
+document.getElementById("bdayMsg").innerText="Bilkul sahi 😌";
+setTimeout(()=>nextPage("page2"),1000);
+}else{
+document.getElementById("bdayMsg").innerText="Nahi 😅 dobara try karo.";
+}
+}
+
+function busAnswer(){
+let lines=[
+"Window seat — main character vibes 🌤",
+"Random hasi — wahi real fun tha 😂",
+"Silent observation — kuch log bas dekhte rehte the 👀"
+];
+document.getElementById("busMsg").innerText=
+lines[Math.floor(Math.random()*lines.length)];
+setTimeout(()=>nextPage("page3"),1200);
+}
+
+let attempt=0;
+function popBalloon(){
+let b=document.getElementById("balloon");
+let msg=document.getElementById("balloonMsg");
+attempt++;
+if(attempt<4){
+b.style.top=Math.random()*70+"%";
+b.style.left=Math.random()*70+"%";
+msg.innerText="Itna easy nahi 😏";
+}else{
+b.style.display="none";
+msg.innerText="Dekha… effort ka result milta hai 💫";
+setTimeout(()=>nextPage("page4"),1500);
+}
+}
+
+/* Hearts */
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=(6+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+
+</script>
+</body>
+</html>
